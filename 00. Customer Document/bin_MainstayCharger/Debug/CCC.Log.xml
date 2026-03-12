@@ -1,0 +1,1001 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>CCC.Log</name>
+    </assembly>
+    <members>
+        <member name="T:CCC.Log.BaseLogger">
+            <summary>
+            Base class for all loggers
+            </summary>
+        </member>
+        <member name="F:CCC.Log.BaseLogger.TraceLastFrame">
+            <summary>
+            Position in the stack frame of the last call
+            </summary>
+        </member>
+        <member name="F:CCC.Log.BaseLogger.DefaultDateFormat">
+            <summary>
+            Default format for the date (yyyy/MM/dd HH:mm:ss.fff)
+            </summary>
+        </member>
+        <member name="F:CCC.Log.BaseLogger.DefaultCompositeMessageSplitter">
+            <summary>
+            Default splitter for the composite messages (|)
+            </summary>
+        </member>
+        <member name="F:CCC.Log.BaseLogger.Separator">
+            <summary>
+            String dot (.) constant
+            </summary>
+        </member>
+        <member name="F:CCC.Log.BaseLogger.Under">
+            <summary>
+            String underscore (_) constant
+            </summary>
+        </member>
+        <member name="F:CCC.Log.BaseLogger.Space">
+            <summary>
+            String space ( ) constant
+            </summary>
+        </member>
+        <member name="F:CCC.Log.BaseLogger.Comma">
+            <summary>
+            String comma (,) constant
+            </summary>
+        </member>
+        <member name="F:CCC.Log.BaseLogger.StuffedNewLine">
+            <summary>
+            String stuffed new line (\r\n) constant
+            </summary>
+        </member>
+        <member name="F:CCC.Log.BaseLogger.StuffedTab">
+            <summary>
+            String stuffed tab (\t) constant
+            </summary>
+        </member>
+        <member name="F:CCC.Log.BaseLogger.Tab">
+            <summary>
+            String tab (\t) constant
+            </summary>
+        </member>
+        <member name="F:CCC.Log.BaseLogger.DatePlaceHolder">
+            <summary>
+            String date place holder constant
+            </summary>
+        </member>
+        <member name="F:CCC.Log.BaseLogger.TypePlaceHolder">
+            <summary>
+            String log source type place holder constant
+            </summary>
+        </member>
+        <member name="F:CCC.Log.BaseLogger.ThreadPlaceHolder">
+            <summary>
+            String log source thread place holder constant
+            </summary>
+        </member>
+        <member name="F:CCC.Log.BaseLogger.LogLevelPlaceHolder">
+            <summary>
+            String log level place holder constant
+            </summary>
+        </member>
+        <member name="F:CCC.Log.BaseLogger.CallerPlaceHolder">
+            <summary>
+            String caller place holder constant
+            </summary>
+        </member>
+        <member name="F:CCC.Log.BaseLogger.MessagePlaceHolder">
+            <summary>
+            String message place holder constant
+            </summary>
+        </member>
+        <member name="F:CCC.Log.BaseLogger.StackPlaceHolder">
+            <summary>
+            String stack place holder constant
+            </summary>
+        </member>
+        <member name="F:CCC.Log.BaseLogger._formatters">
+            <summary>
+            Collection of predefined formatters
+            </summary>
+        </member>
+        <member name="F:CCC.Log.BaseLogger._logLevel">
+            <summary>
+            Class log level
+            </summary>
+        </member>
+        <member name="F:CCC.Log.BaseLogger._logCaller">
+            <summary>
+            Log function caller
+            </summary>
+        </member>
+        <member name="F:CCC.Log.BaseLogger._logStack">
+            <summary>
+            Log function stack
+            </summary>
+        </member>
+        <member name="F:CCC.Log.BaseLogger._baseTraceFrame">
+            <summary>
+            Base trace frame position on the stack
+            </summary>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.#ctor(System.String,CCC.Log.LogLevel,System.Char)">
+            <summary>
+            Base logger constructor
+            </summary>
+            <param name="logTypeName">The type which is logging</param>
+            <param name="logLevel">The log level for the class</param>
+            <param name="compositeMessageSplitter">The char to use as a mesasge splitter</param>
+        </member>
+        <member name="E:CCC.Log.BaseLogger.LogEvent">
+            <summary>
+            Raises when log is performed
+            </summary>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.AddFormatter``1(CCC.Log.Formatter{``0})">
+            <summary>
+            Adds a formatter for type T
+            </summary>
+            <typeparam name="T">The type that is defined to be logged</typeparam>
+            <param name="formatter">The function that converts type T to a string to be logged</param>
+        </member>
+        <member name="P:CCC.Log.BaseLogger.LogTypeName">
+            <summary>
+            Returns the type which is logging
+            </summary>
+        </member>
+        <member name="P:CCC.Log.BaseLogger.IsLoggerAvailable">
+            <summary>
+            Returns if there is an available logger, this can be used to enhance performance in case of several log lines
+            </summary>
+        </member>
+        <member name="P:CCC.Log.BaseLogger.CallerFrame">
+            <summary>
+            Gets/Sets the frame in the stack to access the caller function
+            </summary>
+        </member>
+        <member name="P:CCC.Log.BaseLogger.CompositeMessageSplitter">
+            <summary>
+            Gets/Sets the character used as a message splitter
+            </summary>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.Log(CCC.Log.LogLevel,System.String,System.Object[])">
+            <summary>
+            Logs a message in a specific log level
+            </summary>
+            <param name="logLevel">The log level to log</param>
+            <param name="message">The message to log</param>
+            <param name="args">Arguments to format message</param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.Log``1(CCC.Log.LogLevel,``0)">
+            <summary>
+            Logs an object in a specific log level using a predefined formatter
+            </summary>
+            <typeparam name="T">The type of the object to log</typeparam>
+            <param name="logLevel">Which level to log</param>
+            <param name="item">The object to log</param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.Log``1(CCC.Log.LogLevel,System.String,``0)">
+            <summary>
+            Logs an object in a specific log level using a predefined formatter
+            </summary>
+            <typeparam name="T">The type of the object to log</typeparam>
+            <param name="logLevel">Which level to log</param>
+            <param name="message">The message to concatenate with the object to log</param>
+            <param name="item">The object to log</param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.Log``1(CCC.Log.LogLevel,``0,CCC.Log.Formatter{``0})">
+            <summary>
+            Logs an object in a specific log level using the formatter provided instead of the predefined one
+            </summary>
+            <typeparam name="T">The type of the object to log</typeparam>
+            <param name="logLevel">Which level to log</param>
+            <param name="item">The object to log</param>
+            <param name="formatter">The formatter used to log</param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.Log(CCC.Log.LogLevel,System.Object[])">
+            <summary>
+            Logs several objects in a specific log level using the predefined formatters for each one, separating the objects with the CompositeMessageSplitter
+            </summary>
+            <param name="logLevel">Which level to log</param>
+            <param name="items">A list of objects to log</param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.Info(System.String,System.Object[])">
+            <summary>
+            Logs information for general purpose use
+            </summary>
+            <param name="message">The message to log</param>
+            <param name="args">Arguments to format message</param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.Warning(System.String,System.Object[])">
+            <summary>
+            Logs information in case of an error that can be recovered and continue
+            </summary>
+            <param name="message"></param>
+            <param name="args">Arguments to format message</param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.Error(System.String,System.Object[])">
+            <summary>
+            Logs information in case of an error that is not fatal
+            </summary>
+            <param name="message">The message to log</param>
+            <param name="args">Arguments to format message</param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.Error(System.String,System.Exception,System.Object[])">
+            <summary>
+            Logs information in case of an error that is not fatal
+            </summary>
+            <param name="message">The message to log</param>
+            <param name="ex">The exception to log</param>
+            <param name="args">Arguments to format message</param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.Fatal(System.String,System.Exception,System.Object[])">
+            <summary>
+            Logs information in case of a terminating failure
+            </summary>
+            <param name="message">The message to log</param>
+            <param name="ex">The exception to log</param>
+            <param name="args">Arguments to format message</param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.Debug(System.String,System.Object[])">
+            <summary>
+            Debug information to be logged in the developing application
+            </summary>
+            <param name="message">The message to log</param>
+            <param name="args">Arguments to format message</param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.Trace(System.String,System.Object[])">
+            <summary>
+            Debug information that is used to follow execution in external library
+            </summary>
+            <param name="message">The message to log</param>
+            <param name="args">Arguments to format message</param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.Data(System.String,System.Object[])">
+            <summary>
+            Logs useful user level data
+            </summary>
+            <param name="message">The message to log</param>
+            <param name="args">Arguments to format message</param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.Info``1(``0)">
+            <summary>
+            Logs information for general purpose use
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.Warning``1(``0)">
+            <summary>
+            Logs information in case of an error that can be recovered and continue
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.Error``1(``0)">
+            <summary>
+            Logs information in case of an error that is not fatal
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.Error``1(``0,System.Exception)">
+            <summary>
+            Logs information in case of an error that is not fatal
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+            <param name="ex">The exception to log</param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.Fatal``1(``0,System.Exception)">
+            <summary>
+            Logs information in case of a terminating failure
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+            <param name="ex">The exception to log</param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.Debug``1(``0)">
+            <summary>
+            Debug information to be logged in the developing application
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.Trace``1(``0)">
+            <summary>
+            Debug information that is used to follow execution in external library
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.Data``1(``0)">
+            <summary>
+            Logs useful user level data
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.Info``1(``0,CCC.Log.Formatter{``0})">
+            <summary>
+            Logs information for general purpose use
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+            <param name="formatter">The formatter to format the item</param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.Warning``1(``0,CCC.Log.Formatter{``0})">
+            <summary>
+            Logs information in case of an error that can be recovered and continue
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+            <param name="formatter">The formatter to format the item</param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.Error``1(``0,CCC.Log.Formatter{``0})">
+            <summary>
+            Logs information in case of an error that is not fatal
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+            <param name="formatter">The formatter to format the item</param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.Error``1(``0,System.Exception,CCC.Log.Formatter{``0})">
+            <summary>
+            Logs information in case of an error that is not fatal
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+            <param name="ex">The exception to log</param>
+            <param name="formatter">The formatter to format the item</param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.Fatal``1(``0,System.Exception,CCC.Log.Formatter{``0})">
+            <summary>
+            Logs information in case of a terminating failure
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+            <param name="ex">The exception to log</param>
+            <param name="formatter"></param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.Debug``1(``0,CCC.Log.Formatter{``0})">
+            <summary>
+            Debug information to be logged in the developing application
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+            <param name="formatter">The formatter to format the item</param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.Trace``1(``0,CCC.Log.Formatter{``0})">
+            <summary>
+            Debug information that is used to follow execution in external library
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+            <param name="formatter">The formatter to format the item</param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.Data``1(``0,CCC.Log.Formatter{``0})">
+            <summary>
+            Logs useful user level data
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+            <param name="formatter">The formatter to format the item</param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.GetStackInfo(System.Int32,System.Boolean,System.Boolean,System.String@,System.String@)">
+            <summary>
+            Gets the stack info for the caller
+            </summary>
+            <param name="traceFrame">The frame to start in the stack</param>
+            <param name="getCaller">Sets if the caller must be retrieved</param>
+            <param name="getStack">Sets if the stack must be retrieved</param>
+            <param name="callerInfo">Returns caller info</param>
+            <param name="stackInfo">Returns the stack info</param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.FormatMessage``1(``0,System.Delegate)">
+            <summary>
+            Formats an item and returns a log level and message on a FormatDefinition structure
+            </summary>
+            <typeparam name="T">The type of the object to format</typeparam>
+            <param name="item">The item to format</param>
+            <param name="formatter">The formatter function, if null the predefined one is used</param>
+            <returns>Returns the log level and message</returns>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.InternalLogFormatted``1(System.Int32,CCC.Log.LogLevel,``0,System.Exception,System.Delegate)">
+            <summary>
+            The internal logging function with format
+            </summary>
+            <typeparam name="T">The type of the object to format</typeparam>
+            <param name="traceFrame">The trace frame in the stack to log</param>
+            <param name="logLevel">The log level</param>
+            <param name="item">The item to log</param>
+            <param name="ex">The exception to log</param>
+            <param name="formatter">The formatter function, if null the predefined one is used</param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.InternalLog(System.Int32,CCC.Log.LogLevel,System.String,System.Object[])">
+            <summary>
+            The internal logging function
+            </summary>
+            <param name="traceFrame">The trace frame in the stack to log</param>
+            <param name="logLevel">The log level</param>
+            <param name="message">The message to log</param>
+            <param name="args">The arguments to format the message</param>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.DoLog(System.DateTime,CCC.Log.LogLevel,System.String,System.String,System.String)">
+            <summary>
+            The abstract function that implements the actual logging
+            </summary>
+            <param name="time">The timestamp to log</param>
+            <param name="logLevel">The log level</param>
+            <param name="callerInfo">The caller info</param>
+            <param name="message">The message to log</param>
+            <param name="stackInfo">The stack info</param>
+            <returns>Returns the string to be logged</returns>
+        </member>
+        <member name="M:CCC.Log.BaseLogger.OnLogEvent(System.String)">
+            <summary>
+            The protected function that raises the Log event
+            </summary>
+            <param name="log"></param>
+        </member>
+        <member name="T:CCC.Log.DebugLogger">
+            <summary>
+            Implementation of ILog that logs to Visual Studio debug console
+            </summary>
+        </member>
+        <member name="M:CCC.Log.DebugLogger.DoLog(System.DateTime,CCC.Log.LogLevel,System.String,System.String,System.String)">
+            <summary>
+            The function that implements the actual logging for Visual Studio debug console
+            </summary>
+            <param name="time">The timestamp to log</param>
+            <param name="logLevel">The log level</param>
+            <param name="callerInfo">The caller info</param>
+            <param name="message">The message to log</param>
+            <param name="stackInfo">The stack info</param>
+        </member>
+        <member name="T:CCC.Log.Formatter`1">
+            <summary>
+            Standard formatter, formats an object of type T to string
+            </summary>
+            <typeparam name="T">The type of the item</typeparam>
+            <param name="item">The item to format</param>
+            <returns>The result formatted string</returns>
+        </member>
+        <member name="T:CCC.Log.DummyLogger">
+            <summary>
+            Logger class that only formats the log
+            </summary>
+        </member>
+        <member name="M:CCC.Log.DummyLogger.#ctor(System.String,CCC.Log.LogLevel,System.String)">
+            <summary>
+            Constructor of the dummy log class
+            </summary>
+            <param name="logTypeName">The type which is logging</param>
+            <param name="logLevel">Level to log</param>
+            <param name="format">String to format the log</param>
+        </member>
+        <member name="M:CCC.Log.DummyLogger.#ctor(System.String,CCC.Log.LogLevel,System.String,System.Char)">
+            <summary>
+            Constructor of the dummy log class
+            </summary>
+            <param name="logTypeName">The type which is logging</param>
+            <param name="logLevel">Level to log</param>
+            <param name="format">String to format the log</param>
+            <param name="compositeMessageSplitter"></param>
+        </member>
+        <member name="M:CCC.Log.DummyLogger.DoLog(System.DateTime,CCC.Log.LogLevel,System.String,System.String,System.String)">
+            <summary>
+            Performs the internal logging
+            </summary>
+            <param name="time"></param>
+            <param name="logLevel"></param>
+            <param name="callerInfo"></param>
+            <param name="message"></param>
+            <param name="stackInfo"></param>
+            <returns></returns>
+        </member>
+        <member name="T:CCC.Log.LogConfiguration">
+             <summary>
+            Represents a strongly typed in-memory cache of data.
+            </summary>
+        </member>
+        <member name="T:CCC.Log.LogConfiguration.LoggerTypesDataTable">
+             <summary>
+            Represents the strongly named DataTable class.
+            </summary>
+        </member>
+        <member name="T:CCC.Log.LogConfiguration.ClassesDataTable">
+             <summary>
+            Represents the strongly named DataTable class.
+            </summary>
+        </member>
+        <member name="T:CCC.Log.LogConfiguration.LoggersDataTable">
+             <summary>
+            Represents the strongly named DataTable class.
+            </summary>
+        </member>
+        <member name="T:CCC.Log.LogConfiguration.ParametersDataTable">
+             <summary>
+            Represents the strongly named DataTable class.
+            </summary>
+        </member>
+        <member name="T:CCC.Log.LogConfiguration.ClassesRow">
+             <summary>
+            Represents strongly named DataRow class.
+            </summary>
+        </member>
+        <member name="T:CCC.Log.LogConfiguration.LoggersRow">
+             <summary>
+            Represents strongly named DataRow class.
+            </summary>
+        </member>
+        <member name="T:CCC.Log.LogConfiguration.ParametersRow">
+             <summary>
+            Represents strongly named DataRow class.
+            </summary>
+        </member>
+        <member name="T:CCC.Log.LogConfiguration.LoggerTypesRow">
+             <summary>
+            Represents strongly named DataRow class.
+            </summary>
+        </member>
+        <member name="T:CCC.Log.LogConfiguration.ClassesRowChangeEvent">
+             <summary>
+            Row event argument class
+            </summary>
+        </member>
+        <member name="T:CCC.Log.LogConfiguration.LoggersRowChangeEvent">
+             <summary>
+            Row event argument class
+            </summary>
+        </member>
+        <member name="T:CCC.Log.LogConfiguration.ParametersRowChangeEvent">
+             <summary>
+            Row event argument class
+            </summary>
+        </member>
+        <member name="T:CCC.Log.LogConfiguration.LoggerTypesRowChangeEvent">
+             <summary>
+            Row event argument class
+            </summary>
+        </member>
+        <member name="T:CCC.Log.LogEventArgs">
+            <summary>
+            Event arguments with the log information
+            </summary>
+        </member>
+        <member name="M:CCC.Log.LogEventArgs.#ctor(System.String)">
+            <summary>
+            Constructs a LogEventArgs with the log information
+            </summary>
+            <param name="log">The log information</param>
+        </member>
+        <member name="P:CCC.Log.LogEventArgs.Log">
+            <summary>
+            The log information
+            </summary>
+        </member>
+        <member name="T:CCC.Log.LoggerCollection">
+            <summary>
+            Collection of loggers
+            </summary>
+        </member>
+        <member name="P:CCC.Log.LoggerCollection.Item(System.String)">
+            <summary>
+            Returns an ILog for an id
+            </summary>
+            <param name="id">The related logger id</param>
+            <returns>Returns the ILog</returns>
+        </member>
+        <member name="M:CCC.Log.LoggerCollection.Contains(System.String)">
+            <summary>
+            Returns wether the collection contains a logger related to id
+            </summary>
+            <param name="id">The id related</param>
+            <returns>Returns if the logger is in the collection</returns>
+        </member>
+        <member name="M:CCC.Log.LoggerCollection.GetEnumerator">
+            <summary>
+            Returns the collection enumerator
+            </summary>
+            <returns></returns>
+        </member>
+        <member name="T:CCC.Log.LoggerConfiguration">
+            <summary>
+            Configuration information
+            </summary>
+        </member>
+        <member name="M:CCC.Log.LoggerConfiguration.#ctor(System.String,CCC.Log.ILog)">
+            <summary>
+            Logger configuration constructor
+            </summary>
+            <param name="type">The type of the logger logs to</param>
+            <param name="logger">The logger object</param>
+        </member>
+        <member name="P:CCC.Log.LoggerConfiguration.Type">
+            <summary>
+            The type of the logger logs to
+            </summary>
+        </member>
+        <member name="P:CCC.Log.LoggerConfiguration.Logger">
+            <summary>
+            The logger object
+            </summary>
+        </member>
+        <member name="T:CCC.Log.FileLogger">
+            <summary>
+            Implementation of ILog that logs to a file
+            </summary>
+        </member>
+        <member name="M:CCC.Log.FileLogger.DoLog(System.DateTime,CCC.Log.LogLevel,System.String,System.String,System.String)">
+            <summary>
+            The function that implements the actual logging for files
+            </summary>
+            <param name="time">The timestamp to log</param>
+            <param name="logLevel">The log level</param>
+            <param name="callerInfo">The caller info</param>
+            <param name="message">The message to log</param>
+            <param name="stackInfo">The stack info</param>
+            <returns>Returns the string to be logged</returns>
+        </member>
+        <member name="T:CCC.Log.ILog">
+            <summary>
+            The Log interface
+            </summary>
+        </member>
+        <member name="E:CCC.Log.ILog.LogEvent">
+            <summary>
+            Raises when log is performed
+            </summary>
+        </member>
+        <member name="M:CCC.Log.ILog.AddFormatter``1(CCC.Log.Formatter{``0})">
+            <summary>
+            Adds a formatter for type T
+            </summary>
+            <typeparam name="T">The type that is defined to be logged</typeparam>
+            <param name="formatter">The function that converts type T to a string to be logged</param>
+        </member>
+        <member name="P:CCC.Log.ILog.LogTypeName">
+            <summary>
+            Returns the type which is logging
+            </summary>
+        </member>
+        <member name="P:CCC.Log.ILog.IsLoggerAvailable">
+            <summary>
+            Returns if there is an available logger, this can be used to enhance performance in case of several log lines
+            </summary>
+        </member>
+        <member name="P:CCC.Log.ILog.CallerFrame">
+            <summary>
+            Gets/Sets the frame in the stack to access the caller function
+            </summary>
+        </member>
+        <member name="P:CCC.Log.ILog.CompositeMessageSplitter">
+            <summary>
+            Gets/Sets the character used as a message splitter
+            </summary>
+        </member>
+        <member name="M:CCC.Log.ILog.Log(CCC.Log.LogLevel,System.String,System.Object[])">
+            <summary>
+            Logs a message in a specific log level
+            </summary>
+            <param name="logLevel">The log level to log</param>
+            <param name="message">The message to log</param>
+            <param name="args">Arguments to format message</param>
+        </member>
+        <member name="M:CCC.Log.ILog.Log``1(CCC.Log.LogLevel,``0)">
+            <summary>
+            Logs an object in a specific log level using a predefined formatter
+            </summary>
+            <typeparam name="T">The type of the object to log</typeparam>
+            <param name="logLevel">Which level to log</param>
+            <param name="item">The object to log</param>
+        </member>
+        <member name="M:CCC.Log.ILog.Log``1(CCC.Log.LogLevel,System.String,``0)">
+            <summary>
+            Logs an object in a specific log level using a predefined formatter
+            </summary>
+            <typeparam name="T">The type of the object to log</typeparam>
+            <param name="logLevel">Which level to log</param>
+            <param name="message">The message to concatenate with the object to log</param>
+            <param name="item">The object to log</param>
+        </member>
+        <member name="M:CCC.Log.ILog.Log``1(CCC.Log.LogLevel,``0,CCC.Log.Formatter{``0})">
+            <summary>
+            Logs an object in a specific log level using the formatter provided instead of the predefined one
+            </summary>
+            <typeparam name="T">The type of the object to log</typeparam>
+            <param name="logLevel">Which level to log</param>
+            <param name="item">The object to log</param>
+            <param name="formatter">The formatter used to log</param>
+        </member>
+        <member name="M:CCC.Log.ILog.Log(CCC.Log.LogLevel,System.Object[])">
+            <summary>
+            Logs several objects in a specific log level using the predefined formatters for each one, separating the objects with the CompositeMessageSplitter
+            </summary>
+            <param name="logLevel">Which level to log</param>
+            <param name="items">A list of objects to log</param>
+        </member>
+        <member name="M:CCC.Log.ILog.Info(System.String,System.Object[])">
+            <summary>
+            Logs information for general purpose use
+            </summary>
+            <param name="message">The message to log</param>
+            <param name="args">Arguments to format message</param>
+        </member>
+        <member name="M:CCC.Log.ILog.Warning(System.String,System.Object[])">
+            <summary>
+            Logs information in case of an error that can be recovered and continue
+            </summary>
+            <param name="message"></param>
+            <param name="args">Arguments to format message</param>
+        </member>
+        <member name="M:CCC.Log.ILog.Error(System.String,System.Object[])">
+            <summary>
+            Logs information in case of an error that is not fatal
+            </summary>
+            <param name="message">The message to log</param>
+            <param name="args">Arguments to format message</param>
+        </member>
+        <member name="M:CCC.Log.ILog.Error(System.String,System.Exception,System.Object[])">
+            <summary>
+            Logs information in case of an error that is not fatal
+            </summary>
+            <param name="message">The message to log</param>
+            <param name="ex">The exception to log</param>
+            <param name="args">Arguments to format message</param>
+        </member>
+        <member name="M:CCC.Log.ILog.Fatal(System.String,System.Exception,System.Object[])">
+            <summary>
+            Logs information in case of a terminating failure
+            </summary>
+            <param name="message">The message to log</param>
+            <param name="ex">The exception to log</param>
+            <param name="args">Arguments to format message</param>
+        </member>
+        <member name="M:CCC.Log.ILog.Debug(System.String,System.Object[])">
+            <summary>
+            Debug information to be logged in the developing application
+            </summary>
+            <param name="message">The message to log</param>
+            <param name="args">Arguments to format message</param>
+        </member>
+        <member name="M:CCC.Log.ILog.Trace(System.String,System.Object[])">
+            <summary>
+            Debug information that is used to follow execution in external library
+            </summary>
+            <param name="message">The message to log</param>
+            <param name="args">Arguments to format message</param>
+        </member>
+        <member name="M:CCC.Log.ILog.Data(System.String,System.Object[])">
+            <summary>
+            Logs useful user level data
+            </summary>
+            <param name="message">The message to log</param>
+            <param name="args">Arguments to format message</param>
+        </member>
+        <member name="M:CCC.Log.ILog.Info``1(``0)">
+            <summary>
+            Logs information for general purpose use
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+        </member>
+        <member name="M:CCC.Log.ILog.Warning``1(``0)">
+            <summary>
+            Logs information in case of an error that can be recovered and continue
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+        </member>
+        <member name="M:CCC.Log.ILog.Error``1(``0)">
+            <summary>
+            Logs information in case of an error that is not fatal
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+        </member>
+        <member name="M:CCC.Log.ILog.Error``1(``0,System.Exception)">
+            <summary>
+            Logs information in case of an error that is not fatal
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+            <param name="ex">The exception to log</param>
+        </member>
+        <member name="M:CCC.Log.ILog.Fatal``1(``0,System.Exception)">
+            <summary>
+            Logs information in case of a terminating failure
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+            <param name="ex">The exception to log</param>
+        </member>
+        <member name="M:CCC.Log.ILog.Debug``1(``0)">
+            <summary>
+            Debug information to be logged in the developing application
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+        </member>
+        <member name="M:CCC.Log.ILog.Trace``1(``0)">
+            <summary>
+            Debug information that is used to follow execution in external library
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+        </member>
+        <member name="M:CCC.Log.ILog.Data``1(``0)">
+            <summary>
+            Logs useful user level data
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+        </member>
+        <member name="M:CCC.Log.ILog.Info``1(``0,CCC.Log.Formatter{``0})">
+            <summary>
+            Logs information for general purpose use
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+            <param name="formatter">The formatter to format the item</param>
+        </member>
+        <member name="M:CCC.Log.ILog.Warning``1(``0,CCC.Log.Formatter{``0})">
+            <summary>
+            Logs information in case of an error that can be recovered and continue
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+            <param name="formatter">The formatter to format the item</param>
+        </member>
+        <member name="M:CCC.Log.ILog.Error``1(``0,CCC.Log.Formatter{``0})">
+            <summary>
+            Logs information in case of an error that is not fatal
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+            <param name="formatter">The formatter to format the item</param>
+        </member>
+        <member name="M:CCC.Log.ILog.Error``1(``0,System.Exception,CCC.Log.Formatter{``0})">
+            <summary>
+            Logs information in case of an error that is not fatal
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+            <param name="ex">The exception to log</param>
+            <param name="formatter">The formatter to format the item</param>
+        </member>
+        <member name="M:CCC.Log.ILog.Fatal``1(``0,System.Exception,CCC.Log.Formatter{``0})">
+            <summary>
+            Logs information in case of a terminating failure
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+            <param name="ex">The exception to log</param>
+            <param name="formatter"></param>
+        </member>
+        <member name="M:CCC.Log.ILog.Debug``1(``0,CCC.Log.Formatter{``0})">
+            <summary>
+            Debug information to be logged in the developing application
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+            <param name="formatter">The formatter to format the item</param>
+        </member>
+        <member name="M:CCC.Log.ILog.Trace``1(``0,CCC.Log.Formatter{``0})">
+            <summary>
+            Debug information that is used to follow execution in external library
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+            <param name="formatter">The formatter to format the item</param>
+        </member>
+        <member name="M:CCC.Log.ILog.Data``1(``0,CCC.Log.Formatter{``0})">
+            <summary>
+            Logs useful user level data
+            </summary>
+            <typeparam name="T">The type of the item to log</typeparam>
+            <param name="item">The item to log</param>
+            <param name="formatter">The formatter to format the item</param>
+        </member>
+        <member name="T:CCC.Log.LogLevel">
+            <summary>
+            LogLevel enumeration to determine what to log
+            </summary>
+        </member>
+        <member name="F:CCC.Log.LogLevel.Info">
+            <summary>
+            Logs information for general purpose use
+            </summary>
+        </member>
+        <member name="F:CCC.Log.LogLevel.Warning">
+            <summary>
+            Logs information in case of an error that can be recovered and continue
+            </summary>
+        </member>
+        <member name="F:CCC.Log.LogLevel.Error">
+            <summary>
+            Logs information in case of an error that is not fatal
+            </summary>
+        </member>
+        <member name="F:CCC.Log.LogLevel.Fatal">
+            <summary>
+            Logs information in case of a terminating failure
+            </summary>
+        </member>
+        <member name="F:CCC.Log.LogLevel.Debug">
+            <summary>
+            Debug information to be logged in the developing application
+            </summary>
+        </member>
+        <member name="F:CCC.Log.LogLevel.Trace">
+            <summary>
+            Debug information that is used to follow execution in external library
+            </summary>
+        </member>
+        <member name="F:CCC.Log.LogLevel.Data">
+            <summary>
+            Logs useful user level data
+            </summary>
+        </member>
+        <member name="F:CCC.Log.LogLevel.All">
+            <summary>
+            Logs all log levels
+            </summary>
+        </member>
+        <member name="T:CCC.Log.LogManager">
+            <summary>
+            Manager class to get log instances
+            </summary>
+        </member>
+        <member name="F:CCC.Log.LogManager.LogConfigurationFileName">
+            <summary>
+            File name for the configuration file
+            </summary>
+        </member>
+        <member name="F:CCC.Log.LogManager.DefaultLogConfiguration">
+            <summary>
+            Name of the default configuration
+            </summary>
+        </member>
+        <member name="P:CCC.Log.LogManager.Loggers">
+            <summary>
+            Collection of all the instantiated loggers
+            </summary>
+        </member>
+        <member name="M:CCC.Log.LogManager.GetLogger">
+            <summary>
+            Getter to instantiate the default logger
+            </summary>
+            <returns>Returns the default logger, NullLogger if no default logger is defined</returns>
+        </member>
+        <member name="M:CCC.Log.LogManager.LoadTypes">
+            <summary>
+            Loads the logger types configured in the configuration file
+            </summary>
+            <returns>Returns a list of logger types</returns>
+        </member>
+        <member name="M:CCC.Log.LogManager.GetLogger(System.Type)">
+            <summary>
+            Getter to instantiate the logger for the class of type Type
+            </summary>
+            <param name="type">The type of the logger to instantiate</param>
+            <returns>Returns the logger for Type, NullLogger if no logger is defined for that type</returns>
+        </member>
+        <member name="M:CCC.Log.LogManager.Bind(System.String,System.Object,System.String,System.Boolean)">
+            <summary>
+            Bind a logger to an object property to log to it
+            </summary>
+            <param name="id">Id of the binder</param>
+            <param name="target">The object to bind</param>
+            <param name="property">The property of the object to bind</param>
+            <param name="append">If the log is appended to the property</param>
+        </member>
+        <member name="M:CCC.Log.LogManager.Unbind(System.String)">
+            <summary>
+            Unbind a logger from an object property
+            </summary>
+            <param name="id">Id of the binder</param>
+        </member>
+    </members>
+</doc>

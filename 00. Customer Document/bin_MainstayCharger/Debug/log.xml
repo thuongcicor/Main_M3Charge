@@ -1,0 +1,125 @@
+<?xml version="1.0" standalone="yes"?>
+<LogConfiguration xmlns="">
+  <LoggerTypes>
+    <Type Path=".\CCC.Log.dll" Name="CCC.Log.FileLogger"/>
+	<Type Path=".\CCC.Log.dll" Name="CCC.Log.DebugLogger"/>
+  </LoggerTypes>
+  
+  <LogClass Name ="Default" Log="true">
+	<Logger Id="DefaultFileLogger1" Type="FileLogger" MultipleInstancesByType="false">
+      <Parameter Name="FilePath" Value="Log\logLunairOSA.txt"/>
+      <Parameter Name="LogLevel" Value="All"/>
+      <Parameter Name="Format" Value="[{date:yyyy/MM/dd HH:mm:ss.fff}][{type}][{level}] {message}\r\n"/>
+    </Logger>
+	<!--Logger Id="DefaultFileLogger2" Type="FileLogger" MultipleInstancesByType="false">
+      <Parameter Name="FilePath" Value="Log\logError.txt"/>
+      <Parameter Name="LogLevel" Value="Error|Fatal"/>
+      <Parameter Name="Format" Value="[{date:yyyy/MM/dd HH:mm:ss.fff}][{type}][{level}] {message}\r\n"/>
+    </Logger>
+	<Logger Id="DefaultFileLogger4" Type="FileLogger" MultipleInstancesByType="false">
+      <Parameter Name="FilePath" Value="Log\logInfo.txt"/>
+      <Parameter Name="LogLevel" Value="Info"/>
+      <Parameter Name="Format" Value="[{date:yyyy/MM/dd HH:mm:ss.fff}][{type}][{level}] {message}\r\n"/>
+    </Logger>
+	<Logger Id="DefaultFileLogger5" Type="FileLogger" MultipleInstancesByType="false">
+      <Parameter Name="FilePath" Value="Log\logDebug.txt"/>
+      <Parameter Name="LogLevel" Value="Debug"/>
+      <Parameter Name="Format" Value="[{date:yyyy/MM/dd HH:mm:ss.fff}][{type}][{level}] {message}\r\n"/>
+    </Logger>
+	<Logger Id="DefaultDebugLogger1" Type="DebugLogger" MultipleInstancesByType="false">     
+      <Parameter Name="LogLevel" Value="All"/>
+      <Parameter Name="Format" Value="[{date:yyyy/MM/dd HH:mm:ss.fff}][{type}][{level}] {message}\r\n"/>
+    </Logger-->	
+  </LogClass>  
+  <LogClass Name ="LunairOSAModel" Log="true">
+	<Logger Id="BootloaderLogger" Type="FileLogger" MultipleInstancesByType="false">
+		<Parameter Name="FilePath" Value="Log\logBootloader.txt"/>
+		<Parameter Name="LogLevel" Value="Trace"/>
+		<Parameter Name="Format" Value="[{date:yyyy/MM/dd HH:mm:ss.fff}]{message}\r\n"/>
+	</Logger>
+  </LogClass>
+  <LogClass Name ="BootloaderInternalTab" Log="true">
+	<Logger Id="BootloaderLogger" Type="FileLogger" MultipleInstancesByType="false">
+		<Parameter Name="FilePath" Value="Log\logBootloader.txt"/>
+		<Parameter Name="LogLevel" Value="Trace"/>
+		<Parameter Name="Format" Value="[{date:yyyy/MM/dd HH:mm:ss.fff}]{message}\r\n"/>
+	</Logger>
+  </LogClass>
+  <LogClass Name ="ZipTool" Log="true">
+	<Logger Id="BootloaderLogger" Type="FileLogger" MultipleInstancesByType="false">
+		<Parameter Name="FilePath" Value="logBootloader.txt"/>
+		<Parameter Name="LogLevel" Value="Trace"/>
+		<Parameter Name="Format" Value="[{date:yyyy/MM/dd HH:mm:ss.fff}]{message}\r\n"/>
+	</Logger>
+  </LogClass>  
+  <!--LogClass Name ="BLELowLevelUtils" Log="true">
+	<Logger Id="DebugFileLoggerBLELowLevelUtils" Type="FileLogger" MultipleInstancesByType="false">
+		<Parameter Name="FilePath" Value="Log\BLELowLevelUtils.txt"/>
+		<Parameter Name="LogLevel" Value="Debug"/>
+		<Parameter Name="Format" Value="[{date:yyyy/MM/dd HH:mm:ss.fff}]{message}\r\n"/>
+	</Logger>
+  </LogClass-->
+  <LogClass Name ="BluetoothLEClient" Log="true">
+	<Logger Id="DebugFileLoggerBluetoothLEClient" Type="FileLogger" MultipleInstancesByType="false">
+		<Parameter Name="FilePath" Value="Log\BluetoothLEClient.txt"/>
+		<Parameter Name="LogLevel" Value="All"/>
+		<Parameter Name="Format" Value="[{date:yyyy/MM/dd HH:mm:ss.fff}]{message}\r\n"/>
+	</Logger>
+  </LogClass>  
+  <LogClass Name ="LunairMarkerProcessing" Log="true">
+	<Logger Id="DebugFileLoggerLunairMarkerProcessing" Type="FileLogger" MultipleInstancesByType="false">
+		<Parameter Name="FilePath" Value="Log\LunairMarkerProcessing.txt"/>
+		<Parameter Name="LogLevel" Value="All"/>
+		<Parameter Name="Format" Value="[{date:yyyy/MM/dd HH:mm:ss.fff}]{message}\r\n"/>
+	</Logger>
+  </LogClass>
+  <!--LogClass Name ="BluetoothLEDeviceDescriptor" Log="true">
+	<Logger Id="DebugFileLoggerBluetoothLEDeviceDescriptor" Type="FileLogger" MultipleInstancesByType="false">
+		<Parameter Name="FilePath" Value="Log\BluetoothLEDeviceDescriptor.txt"/>
+		<Parameter Name="LogLevel" Value="All"/>
+		<Parameter Name="Format" Value="[{date:yyyy/MM/dd HH:mm:ss.fff}]{message}\r\n"/>
+	</Logger>
+  </LogClass>
+  <LogClass Name ="DeviceLogProcessing" Log="true">
+	<Logger Id="DebugFileLoggerDeviceLogProcessing" Type="FileLogger" MultipleInstancesByType="false">
+		<Parameter Name="FilePath" Value="Log\ParseDeviceLog.txt"/>
+		<Parameter Name="LogLevel" Value="All"/>
+		<Parameter Name="Format" Value="[{date:yyyy/MM/dd HH:mm:ss.fff}]{message}\r\n"/>
+	</Logger>
+  </LogClass>
+    <LogClass Name ="ProgrammingInterfaceManager" Log="true">
+	<Logger Id="ProgrammingInterfaceManagerLogger" Type="FileLogger" MultipleInstancesByType="false">
+		<Parameter Name="FilePath" Value="Log\logProgrammingInterfaceManager.txt"/>
+		<Parameter Name="LogLevel" Value="Info"/>
+		<Parameter Name="Format" Value="[{date:yyyy/MM/dd HH:mm:ss.fff}]{message}\r\n"/>
+	</Logger>
+  </LogClass-->
+  <LogClass Name ="LunairOSADescriptor" Log="true">
+	<Logger Id="DebugFileLoggerLunairOSADescriptor" Type="FileLogger" MultipleInstancesByType="false">
+		<Parameter Name="FilePath" Value="Log\LunairOSADescriptor.txt"/>
+		<Parameter Name="LogLevel" Value="All"/>
+		<Parameter Name="Format" Value="[{date:yyyy/MM/dd HH:mm:ss.fff}]{message}\r\n"/>
+	</Logger>
+  </LogClass>
+  <LogClass Name ="LunairOSAAPI" Log="true">
+	<Logger Id="SignalStrength" Type="FileLogger" MultipleInstancesByType="false">
+		<Parameter Name="FilePath" Value="Log\LunairOSAAPI.txt"/>
+		<Parameter Name="LogLevel" Value="Trace"/>
+		<Parameter Name="Format" Value="[{date:yyyy/MM/dd HH:mm:ss.fff}]{message}\r\n"/>
+	</Logger>
+  </LogClass>
+  <!--LogClass Name ="Default2" Log="true">
+	<Logger Id="DebugFileLogger1" Type="FileLogger" MultipleInstancesByType="false">
+		<Parameter Name="FilePath" Value="Log\BluetoothConnectionManager.txt"/>
+		<Parameter Name="LogLevel" Value="Debug|Error|Fatal"/>
+		<Parameter Name="Format" Value="[{date:yyyy/MM/dd HH:mm:ss.fff}]{message}\r\n"/>
+	</Logger>
+  </LogClass-->
+  <LogClass Name ="BootloaderAPIBase" Log="true">
+	<Logger Id="BootloaderLoggerForDisplay" Type="FileLogger" MultipleInstancesByType="false">
+		<Parameter Name="FilePath" Value="Log\BootloaderAPIBase.txt"/>
+		<Parameter Name="LogLevel" Value="Info|Debug"/>
+		<Parameter Name="Format" Value="[{date:yyyy/MM/dd HH:mm:ss.fff}]{message}\r\n"/>
+	</Logger>
+  </LogClass>
+</LogConfiguration>
